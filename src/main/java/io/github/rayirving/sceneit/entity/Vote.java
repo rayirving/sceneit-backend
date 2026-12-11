@@ -1,0 +1,4 @@
+package io.github.rayirving.sceneit.entity;
+
+public class Vote {
+}

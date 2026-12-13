@@ -15,7 +15,6 @@ public class User {
 
     private String username;
 
-    @CreationTimestamp
     private Instant createdAt;
 
     private String firebaseUid;
@@ -26,6 +25,7 @@ public class User {
     public User(String username, String firebaseUid) {
         this.username = username;
         this.firebaseUid = firebaseUid;
+        this.createdAt = Instant.now();
     }
 
     public UUID getUserId() {

@@ -1,4 +1,11 @@
 package io.github.rayirving.sceneit.dto.response;
 
-public record UserResponse() {
+import java.time.Instant;
+import java.util.UUID;
+
+public record UserResponse(
+        UUID userId,
+        String username,
+        Instant createdAt
+) {
 }

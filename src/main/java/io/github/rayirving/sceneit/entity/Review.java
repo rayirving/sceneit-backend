@@ -24,7 +24,6 @@ public class Review {
     private String content;
     private Short rating;
 
-    @CreationTimestamp
     private Instant createdAt;
 
     protected Review() {
@@ -35,6 +34,7 @@ public class Review {
         this.user = user;
         this.content = content;
         this.rating = rating;
+        this.createdAt = Instant.now();
     }
 
     public UUID getReviewId() {

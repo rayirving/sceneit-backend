@@ -5,6 +5,8 @@ import java.util.UUID;
 
 public record ReviewResponse(
         UUID reviewId,
+        String movieId,
+        String movieTitle,
         UUID userId,
         String username,
         Short rating,

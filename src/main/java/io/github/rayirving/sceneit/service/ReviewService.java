@@ -65,12 +65,23 @@ public class ReviewService {
         reviewRepository.delete(review);
     }
 
+    @Transactional(readOnly = true)
+    public List<ReviewResponse> getReviewsByUser(UUID userId) {
+        List<ReviewResponse> results = new ArrayList<>();
+        for (Review review : reviewRepository.findByUser_UserIdOrderByCreatedAtDesc(userId)) {
+            results.add(toResponse(review));
+        }
+        return results;
+    }
+
     private ReviewResponse toResponse(Review review) {
         long likes = voteRepository.countByReview_ReviewIdAndType(review.getReviewId(), "L");
         long dislikes = voteRepository.countByReview_ReviewIdAndType(review.getReviewId(), "DL");
 
         return new ReviewResponse(
                 review.getReviewId(),
+                review.getMovie().getMovieId(),
+                review.getMovie().getTitle(),
                 review.getUser().getUserId(),
                 review.getUser().getUsername(),
                 review.getRating(),

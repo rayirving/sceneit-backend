@@ -18,4 +18,7 @@ public interface ReviewRepository extends JpaRepository<Review, UUID> {
     """
     )
     Double averageRatingForMovie(String movieId);
+
+    List<Review> findByUser_UserIdOrderByCreatedAtDesc(UUID userId);
+
 }

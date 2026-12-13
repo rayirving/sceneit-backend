@@ -18,7 +18,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public User requireUser(String firebaseUid) {
+    public User getCurrentUser(String firebaseUid) {
         return userRepository.findByFirebaseUid(firebaseUid)
                 .orElseThrow(() -> new ForbiddenException("Create a profile first"));
     }
@@ -37,12 +37,12 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public UserResponse getMe(String firebaseUid) {
-        return toResponse(requireUser(firebaseUid));
+        return toResponse(getCurrentUser(firebaseUid));
     }
 
     @Transactional
     public UserResponse updateProfile(String firebaseUid, EditProfileRequest request) {
-        User user = requireUser(firebaseUid);
+        User user = getCurrentUser(firebaseUid);
 
         if (user.getUsername().equals(request.username())) {
             return toResponse(user);

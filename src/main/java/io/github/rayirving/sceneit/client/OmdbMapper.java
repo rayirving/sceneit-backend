@@ -28,7 +28,7 @@ public class OmdbMapper {
 
     }
 
-    private String changeNAToNull(String value) {
+    public String changeNAToNull(String value) {
         if (value == null) { return null;}
         if (value.isBlank()) { return null;}
         if (value.equals("N/A")) { return null;}

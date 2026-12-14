@@ -21,4 +21,5 @@ public interface ReviewRepository extends JpaRepository<Review, UUID> {
 
     List<Review> findByUser_UserIdOrderByCreatedAtDesc(UUID userId);
 
+    List<Review> findTop20ByOrderByCreatedAtDesc();
 }

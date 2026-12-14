@@ -26,6 +26,7 @@ public class SecurityConfig {
                 .requestMatchers("/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/movies/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/users/*/reviews").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/reviews").permitAll()
                 .anyRequest().authenticated()
         );
         http.oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()));

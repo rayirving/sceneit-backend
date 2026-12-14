@@ -27,6 +27,11 @@ public class ReviewController {
         return reviewService.getReviewsForMovie(imdbId);
     }
 
+    @GetMapping("/reviews")
+    public List<ReviewResponse> getRecentReviews() {
+        return reviewService.getRecentReviews();
+    }
+
     @PostMapping("/movies/{imdbId}/reviews")
     @ResponseStatus(HttpStatus.CREATED)
     public ReviewResponse createReview(

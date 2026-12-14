@@ -74,6 +74,15 @@ public class ReviewService {
         return results;
     }
 
+    @Transactional(readOnly = true)
+    public List<ReviewResponse> getRecentReviews() {
+        List<ReviewResponse> results = new ArrayList<>();
+        for (Review review : reviewRepository.findTop20ByOrderByCreatedAtDesc()) {
+            results.add(toResponse(review));
+        }
+        return results;
+    }
+
     private ReviewResponse toResponse(Review review) {
         long likes = voteRepository.countByReview_ReviewIdAndType(review.getReviewId(), "L");
         long dislikes = voteRepository.countByReview_ReviewIdAndType(review.getReviewId(), "DL");

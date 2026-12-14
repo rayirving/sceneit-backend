@@ -5,6 +5,8 @@ import io.github.rayirving.sceneit.dto.response.ReviewResponse;
 import io.github.rayirving.sceneit.service.ReviewService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,19 +31,19 @@ public class ReviewController {
     @ResponseStatus(HttpStatus.CREATED)
     public ReviewResponse createReview(
             @PathVariable String imdbId,
-            @RequestHeader("test-uid") String firebaseUid,
+            @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody CreateReviewRequest request
     ) {
-        return reviewService.create(imdbId, firebaseUid, request);
+        return reviewService.create(imdbId, jwt.getSubject(), request);
     }
 
     @DeleteMapping("/reviews/{reviewId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteReview(
             @PathVariable UUID reviewId,
-            @RequestHeader("test-uid") String firebaseUid
+            @AuthenticationPrincipal Jwt jwt
     ) {
-        reviewService.delete(reviewId, firebaseUid);
+        reviewService.delete(reviewId, jwt.getSubject());
     }
 
     @GetMapping("/users/{userId}/reviews")

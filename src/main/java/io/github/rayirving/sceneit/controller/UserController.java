@@ -6,6 +6,8 @@ import io.github.rayirving.sceneit.dto.response.UserResponse;
 import io.github.rayirving.sceneit.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -21,22 +23,24 @@ public class UserController {
     @PostMapping("/me")
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse createProfile(
-            @RequestHeader("test-uid") String firebaseUid,
+            @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody CreateProfileRequest request
     ) {
-        return userService.createProfile(firebaseUid, request);
+        return userService.createProfile(jwt.getSubject(), request);
     }
 
     @GetMapping("/me")
-    public UserResponse getMe(@RequestHeader("test-uid") String firebaseUid) {
-        return userService.getMe(firebaseUid);
+    public UserResponse getMe(
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        return userService.getMe(jwt.getSubject());
     }
 
     @PatchMapping("/me")
     public UserResponse editProfile(
-            @RequestHeader("test-uid") String firebaseUid,
+            @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody EditProfileRequest request
     ) {
-        return userService.updateProfile(firebaseUid, request);
+        return userService.updateProfile(jwt.getSubject(), request);
     }
 }

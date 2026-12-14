@@ -91,6 +91,7 @@ public class ReviewService {
                 review.getReviewId(),
                 review.getMovie().getMovieId(),
                 review.getMovie().getTitle(),
+                review.getMovie().getPosterUrl(),
                 review.getUser().getUserId(),
                 review.getUser().getUsername(),
                 review.getRating(),

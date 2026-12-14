@@ -7,6 +7,7 @@ public record ReviewResponse(
         UUID reviewId,
         String movieId,
         String movieTitle,
+        String posterUrl,
         UUID userId,
         String username,
         Short rating,
